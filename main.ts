@@ -22,6 +22,18 @@ function validateEntry(entry: string): void {
   if (entry.includes("\n") || entry.includes("\r")) {
     throw new Error("entry must be one line only");
   }
+  if (entry !== entry.trim()) {
+    throw new Error("entry must not have leading or trailing whitespace");
+  }
+  if (/https?:\/\//i.test(entry)) {
+    throw new Error("entry must not contain links");
+  }
+  if (!/[.!?]$/.test(entry)) {
+    throw new Error("entry must end with sentence punctuation");
+  }
+  if (!entry.startsWith("Snooze #5:")) {
+    throw new Error("entry must open as the fifth-snooze text");
+  }
 }
 
 function writeEntry(entry: string): void {
